@@ -1,0 +1,280 @@
+{
+  "repository_info": {
+    "name": "kg_validation_repo_py",
+    "description": "Lightweight Python repository for knowledge graph validation",
+    "file_count": 3,
+    "language": "python"
+  },
+  "expected_entities": {
+    "files": {
+      "count": 3,
+      "description": "Python source files",
+      "details": [
+        "hierarchy_classes.py",
+        "data_processing.py", 
+        "orchestrator.py"
+      ]
+    },
+    "classes": {
+      "count": 10,
+      "description": "Class definitions across all files",
+      "details": [
+        {
+          "name": "BaseClass",
+          "file": "hierarchy_classes.py",
+          "base_classes": [],
+          "methods": 3
+        },
+        {
+          "name": "DerivedClass1", 
+          "file": "hierarchy_classes.py",
+          "base_classes": ["BaseClass"],
+          "methods": 3
+        },
+        {
+          "name": "DerivedClass2",
+          "file": "hierarchy_classes.py", 
+          "base_classes": ["DerivedClass1"],
+          "methods": 3
+        },
+        {
+          "name": "DerivedClass3",
+          "file": "hierarchy_classes.py",
+          "base_classes": ["DerivedClass2"], 
+          "methods": 2
+        },
+        {
+          "name": "DerivedClass4",
+          "file": "hierarchy_classes.py",
+          "base_classes": ["DerivedClass3"],
+          "methods": 3
+        },
+        {
+          "name": "DerivedClass5",
+          "file": "hierarchy_classes.py",
+          "base_classes": ["DerivedClass4"],
+          "methods": 2
+        },
+        {
+          "name": "DerivedClass5a",
+          "file": "hierarchy_classes.py",
+          "base_classes": ["DerivedClass4"],
+          "methods": 2
+        },
+        {
+          "name": "DataProcessor",
+          "file": "data_processing.py",
+          "base_classes": [],
+          "methods": 4
+        },
+        {
+          "name": "DataFrameManager",
+          "file": "data_processing.py",
+          "base_classes": [],
+          "methods": 4
+        },
+        {
+          "name": "DataVisualizer",
+          "file": "data_processing.py",
+          "base_classes": [],
+          "methods": 3
+        },
+        {
+          "name": "ValidationOrchestrator",
+          "file": "orchestrator.py",
+          "base_classes": [],
+          "methods": 8
+        }
+      ]
+    },
+    "functions": {
+      "count": 42,
+      "description": "All methods and standalone functions",
+      "breakdown": {
+        "methods": 36,
+        "standalone_functions": 6
+      },
+      "by_file": {
+        "hierarchy_classes.py": 22,
+        "data_processing.py": 14,
+        "orchestrator.py": 8
+      }
+    },
+    "imports": {
+      "count": 15,
+      "description": "Import statements across files",
+      "details": {
+        "standard_library": [
+          "datetime",
+          "sys", 
+          "os",
+          "typing"
+        ],
+        "third_party": [
+          "click",
+          "numpy",
+          "pandas",
+          "matplotlib.pyplot"
+        ],
+        "local_imports": [
+          "hierarchy_classes",
+          "data_processing"
+        ]
+      }
+    },
+    "instantiations": {
+      "count": 25,
+      "description": "Class instantiation relationships",
+      "breakdown": {
+        "hierarchy_classes": 8,
+        "data_processing_classes": 4, 
+        "orchestrator_setup": 13
+      },
+      "major_patterns": [
+        "BaseClass instantiation",
+        "Full inheritance chain instantiation (DerivedClass1-5)",
+        "Alternative branch (DerivedClass5a)",
+        "Data processing pipeline setup",
+        "Factory pattern usage"
+      ]
+    }
+  },
+  "expected_relationships": {
+    "INHERITS": {
+      "count": 6,
+      "description": "Class inheritance relationships", 
+      "details": [
+        "DerivedClass1 -> BaseClass",
+        "DerivedClass2 -> DerivedClass1", 
+        "DerivedClass3 -> DerivedClass2",
+        "DerivedClass4 -> DerivedClass3",
+        "DerivedClass5 -> DerivedClass4",
+        "DerivedClass5a -> DerivedClass4"
+      ]
+    },
+    "CONTAINS": {
+      "count": 53,
+      "description": "Containment relationships",
+      "breakdown": {
+        "file_contains_class": 11,
+        "file_contains_function": 6,
+        "class_contains_method": 36
+      }
+    },
+    "CALLS": {
+      "count": 85,
+      "description": "Function/method call relationships",
+      "breakdown": {
+        "method_calls": 65,
+        "function_calls": 12,
+        "super_calls": 6,
+        "cross_module_calls": 2
+      },
+      "major_patterns": [
+        "Inheritance chain method calls",
+        "Data processing pipeline calls", 
+        "Orchestrator coordination calls",
+        "Factory function calls"
+      ]
+    },
+    "INSTANTIATES": {
+      "count": 25,
+      "description": "Class instantiation relationships",
+      "breakdown": {
+        "orchestrator_instantiates_hierarchy": 7,
+        "orchestrator_instantiates_data_processing": 4,
+        "orchestrator_instantiates_visualization": 1,
+        "method_internal_instantiations": 8,
+        "factory_instantiations": 3,
+        "test_instantiations": 2
+      }
+    },
+    "IMPORTS": {
+      "count": 15,
+      "description": "Import relationships between modules",
+      "breakdown": {
+        "hierarchy_classes_imports": 5,
+        "data_processing_imports": 4,
+        "orchestrator_imports": 6
+      }
+    }
+  },
+  "expected_graph_metrics": {
+    "total_nodes": 95,
+    "total_edges": 184,
+    "node_breakdown": {
+      "files": 3,
+      "classes": 11, 
+      "functions": 42,
+      "imports": 15,
+      "variables": 24
+    },
+    "edge_breakdown": {
+      "INHERITS": 6,
+      "CONTAINS": 53,
+      "CALLS": 85,
+      "INSTANTIATES": 25,
+      "IMPORTS": 15
+    },
+    "complexity_metrics": {
+      "max_inheritance_depth": 5,
+      "inheritance_branches": 2,
+      "max_methods_per_class": 8,
+      "cross_module_dependencies": 2
+    }
+  },
+  "validation_criteria": {
+    "critical_relationships": [
+      "All 6 inheritance relationships must be detected",
+      "All 25 instantiation relationships must be present", 
+      "Cross-module imports must be captured",
+      "Factory pattern instantiation must be detected"
+    ],
+    "graph_connectivity": [
+      "All files should be connected through imports/calls",
+      "Inheritance chain should form connected subgraph",
+      "Orchestrator should be central hub with high degree"
+    ],
+    "completeness_checks": [
+      "No isolated nodes (except possibly some imports)",
+      "All classes should have at least one instantiation", 
+      "All methods should have at least one call",
+      "Import relationships should match file dependencies"
+    ]
+  },
+  "visualization_expectations": {
+    "neo4j_browser": {
+      "should_show": [
+        "Clear inheritance hierarchy",
+        "Dense instantiation cluster around ValidationOrchestrator",
+        "Data processing pipeline connections",
+        "Module import dependencies"
+      ]
+    },
+    "networkx_metrics": {
+      "diameter": "Should be <= 8",
+      "clustering_coefficient": "Should be > 0.3",
+      "average_path_length": "Should be <= 4"
+    }
+  },
+  "debugging_hints": {
+    "common_issues": [
+      "Missing instantiations - check MultiLanguageExtractor fix",
+      "Missing inheritance - verify base_classes extraction",
+      "Missing calls - check method call detection",
+      "Isolated imports - normal for external libraries"
+    ],
+    "validation_queries": [
+      "MATCH (c:Class)-[:INHERITS]->(p:Class) RETURN count(*) as inheritance_count",
+      "MATCH (f:Function)-[:INSTANTIATES]->(c:Class) RETURN count(*) as instantiation_count", 
+      "MATCH (f:Function)-[:CALLS]->(g:Function) RETURN count(*) as call_count",
+      "MATCH (file:File)-[:IMPORTS]->(imp) RETURN count(*) as import_count"
+    ]
+  },
+  "generated_metadata": {
+    "creation_date": "2025-01-08",
+    "purpose": "Knowledge graph extraction validation",
+    "target_processing_time": "< 10 seconds",
+    "target_visualization_time": "< 5 seconds"
+  }
+}
